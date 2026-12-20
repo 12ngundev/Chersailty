@@ -8,15 +8,15 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Google Fonts: Fredoka (หัวข้อ) & Mitr (ภาษาไทย) -->
+    <!-- Google Fonts: Fredoka (หัวข้อ) & Mitr / Prompt (ภาษาไทย) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Mitr:wght@300;400;500;600&display=swap" rel="stylesheet">
     
-    <!-- Font Awesome 6 สำหรับไอคอนโซเชียล -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Font Awesome 6.5.1 สำหรับไอคอนโซเชียล (รองรับ fa-square-x-twitter) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Tailwind Config สำหรับสี ฟอนต์ และแอนิเมชัน -->
+    <!-- Tailwind Config สำหรับชุดสี Dusty Pink & Warm Stone, ฟอนต์ และแอนิเมชัน -->
     <script>
         tailwind.config = {
             theme: {
@@ -26,22 +26,45 @@
                         heading: ['Fredoka', 'sans-serif'],
                     },
                     colors: {
+                        pink: {
+                            DEFAULT: '#f7e8eb', // สีหลัก
+                            50: '#faf7f8',      // ฟองสีพื้นหลัง
+                            100: '#faf2f3',     // พื้นหลังหน้าเว็บ
+                            200: '#f8ecef',     // หลังการ์ด
+                            300: '#e7e4e4',     // หน้าการ์ด / เส้นขอบ
+                            400: '#bbb3b2',     // สีเน้น
+                            500: '#a99f9e',     // ปุ่ม หัวใจ เงา
+                            600: '#8e8a89',     // ตัวหนังสือรอง
+                        },
+                        stone: {
+                            DEFAULT: '#6f6967',
+                            50: '#faf7f8',
+                            100: '#f8ecef',
+                            200: '#e7e4e4',
+                            300: '#b2a8a7',
+                            400: '#b2a8a7',     // ข้อความตกแต่งเล็ก ๆ
+                            500: '#8e8a89',     // ตัวหนังสือรอง
+                            600: '#6f6967',     // ตัวหนังสือหลัก
+                            700: '#6f6967',     // ชื่อร้าน
+                            800: '#5a5452',
+                            900: '#453f3e',
+                        },
                         theme: {
-                            bg: '#FAFAFC',
+                            bg: '#faf2f3',
                             card: '#FFFFFF',
-                            textDark: '#332E3A',
-                            textMuted: '#6B6670',
-                            noteBg: '#F3F4F6',
-                            btnBg: '#F6F3F9',
-                            btnHover: '#EBE5F0',
-                            accent: '#FFB6C1',
-                            purpleSoft: '#E8D1EE',
+                            textDark: '#6f6967',
+                            textMuted: '#8e8a89',
+                            noteBg: '#faf7f8',
+                            btnBg: '#f8ecef',
+                            btnHover: '#f7e8eb',
+                            accent: '#a99f9e',
+                            border: '#e7e4e4',
                         }
                     },
                     boxShadow: {
-                        'soft': '0 4px 20px rgba(0, 0, 0, 0.03)',
-                        'float': '0 10px 30px rgba(0, 0, 0, 0.06)',
-                        'glow': '0 0 18px rgba(253, 176, 192, 0.45)',
+                        'soft': '0 6px 22px rgba(111, 105, 103, 0.08)',
+                        'float': '0 10px 30px rgba(111, 105, 103, 0.14)',
+                        'glow': '0 0 18px rgba(187, 179, 178, 0.5)',
                     },
                     animation: {
                         blob: "blob 7s infinite",
@@ -72,8 +95,10 @@
 
     <style>
         body {
-            background-color: #FAFAFC;
-            color: #332E3A;
+            background-color: #faf2f3;
+            background-image: radial-gradient(rgba(111, 105, 103, 0.14) 2.2px, transparent 2.2px);
+            background-size: 26px 26px;
+            color: #6f6967;
             -webkit-tap-highlight-color: transparent;
         }
         ::-webkit-scrollbar {
@@ -84,17 +109,18 @@
             overflow: hidden;
         }
         .glass-panel {
-            background: rgba(255, 255, 255, 0.94);
+            background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
         }
         .glass-card {
-            background: rgba(255, 255, 255, 0.82);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
         }
         .animation-delay-2000 { animation-delay: 2s; }
         .animation-delay-4000 { animation-delay: 4s; }
+
         /* ซ่อน Scrollbar สำหรับการ์ดเลื่อนแนวนอน */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
@@ -103,122 +129,269 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+
+        /* =========================================================
+           กรอบข้อความหูกระต่ายแสดงสถานะร้าน (Open🤍 / Closed🛏️)
+           ========================================================= */
+        @keyframes bunnyFloat {
+            0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+            50% { transform: translateY(-5px) rotate(1.5deg); }
+        }
+        .bunny-bubble-wrap {
+            animation: bunnyFloat 3.4s ease-in-out infinite;
+        }
+        .bunny-bubble-wrap:hover {
+            animation-play-state: paused;
+        }
+        .bunny-ear {
+            position: absolute;
+            top: -15px;
+            width: 13px;
+            height: 22px;
+            background: #ffffff;
+            border: 2px solid #e7e4e4;
+            border-bottom: none;
+            border-radius: 9999px 9999px 4px 4px;
+            z-index: 0;
+            box-shadow: 0 -2px 6px rgba(111, 105, 103, 0.06);
+        }
+        .bunny-ear::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 11px;
+            background: #f7e8eb;
+            border-radius: 9999px;
+        }
+        .bunny-ear-left {
+            left: 16px;
+            transform: rotate(-12deg);
+        }
+        .bunny-ear-right {
+            right: 16px;
+            transform: rotate(12deg);
+        }
+
+        /* =========================================================
+           เอฟเฟกต์กดหน้าจอ: คลื่นวงกลมเส้นประ + FA Icon กระจายเสมอกัน
+           ========================================================= */
+        .click-ripple {
+            position: fixed;
+            pointer-events: none;
+            border-radius: 9999px;
+            border: 2px dashed rgba(169, 159, 158, 0.75);
+            transform: translate(-50%, -50%) scale(0);
+            animation: rippleExpand 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            z-index: 9999;
+        }
+        @keyframes rippleExpand {
+            0% {
+                width: 12px;
+                height: 12px;
+                opacity: 0.95;
+                transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+            }
+            100% {
+                width: 74px;
+                height: 74px;
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1.15) rotate(45deg);
+            }
+        }
+        .click-particle {
+            position: fixed;
+            pointer-events: none;
+            user-select: none;
+            font-size: 13px;
+            line-height: 1;
+            z-index: 9999;
+            filter: drop-shadow(0 2px 4px rgba(111, 105, 103, 0.22));
+            animation: particleBurst 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes particleBurst {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) translate(0px, 0px) scale(0.35) rotate(0deg);
+            }
+            55% {
+                opacity: 0.95;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(1.15) rotate(var(--rot));
+            }
+        }
     </style>
 </head>
-<body class="antialiased font-sans flex justify-center selection:bg-pink-200 selection:text-pink-900">
+<body class="antialiased font-sans flex justify-center selection:bg-pink selection:text-stone-700">
 
     <!-- Main Container (Mobile Layout ขนาดพอดีจอมือถือ และเป็นกรอบมนบนจอคอม) -->
-    <main class="w-full max-w-[480px] min-h-screen relative pb-14 bg-white shadow-2xl sm:my-8 sm:rounded-[40px] overflow-hidden border border-gray-100">
+    <main class="w-full max-w-[480px] min-h-screen relative pb-14 bg-pink-50 shadow-2xl sm:my-8 sm:rounded-[40px] overflow-hidden border-2 border-pink-300">
 
-        <!-- === AMBIENT BACKGROUND EFFECTS (พื้นหลังพาสเทลขยับได้) === -->
+        <!-- === AMBIENT BACKGROUND EFFECTS (พื้นหลังโทน Dusty Pink & Stone ขยับได้) === -->
         <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
-            <!-- Top Pink Blob -->
-            <div class="absolute top-[-6%] left-[-12%] w-[300px] h-[300px] bg-pink-100 rounded-full mix-blend-multiply filter blur-[80px] opacity-75 animate-blob"></div>
-            <!-- Middle Purple Blob -->
-            <div class="absolute top-[32%] right-[-12%] w-[340px] h-[340px] bg-purple-100 rounded-full mix-blend-multiply filter blur-[90px] opacity-65 animate-blob animation-delay-2000"></div>
-            <!-- Bottom Sky Blue Blob -->
-            <div class="absolute bottom-[8%] left-[4%] w-[260px] h-[260px] bg-blue-50 rounded-full mix-blend-multiply filter blur-[75px] opacity-75 animate-blob animation-delay-4000"></div>
+            <!-- Top Dusty Pink Blob -->
+            <div class="absolute top-[-6%] left-[-12%] w-[300px] h-[300px] bg-pink rounded-full mix-blend-multiply filter blur-[75px] opacity-90 animate-blob"></div>
+            <!-- Middle Soft Rose Blob -->
+            <div class="absolute top-[32%] right-[-12%] w-[340px] h-[340px] bg-pink-200 rounded-full mix-blend-multiply filter blur-[85px] opacity-85 animate-blob animation-delay-2000"></div>
+            <!-- Bottom Warm Stone Blob -->
+            <div class="absolute bottom-[8%] left-[4%] w-[260px] h-[260px] bg-pink-300 rounded-full mix-blend-multiply filter blur-[75px] opacity-55 animate-blob animation-delay-4000"></div>
             
             <!-- Floating Sparkles (ดาววิบวับลอยอยู่พื้นหลัง) -->
             <svg class="absolute top-[12%] right-[12%] w-4 h-4 animate-float opacity-60" viewBox="0 0 24 24" fill="none">
-                <path d="M12 2C12 2 13 9 18 12C13 14 12 22 12 22C12 22 11 14 6 12C11 9 12 2 12 2Z" fill="#FDB0C0"/>
+                <path d="M12 2C12 2 13 9 18 12C13 14 12 22 12 22C12 22 11 14 6 12C11 9 12 2 12 2Z" fill="#bbb3b2"/>
             </svg>
             <svg class="absolute top-[42%] left-[7%] w-3.5 h-3.5 animate-floatSlow opacity-50 animation-delay-2000" viewBox="0 0 24 24" fill="none">
-                <path d="M12 2C12 2 13 9 18 12C13 14 12 22 12 22C12 22 11 14 6 12C11 9 12 2 12 2Z" fill="#B19CD9"/>
+                <path d="M12 2C12 2 13 9 18 12C13 14 12 22 12 22C12 22 11 14 6 12C11 9 12 2 12 2Z" fill="#a99f9e"/>
             </svg>
             <svg class="absolute bottom-[22%] right-[10%] w-5 h-5 animate-float opacity-45 animation-delay-4000" viewBox="0 0 24 24" fill="none">
-                <path d="M12 2C12 2 13 9 18 12C13 14 12 22 12 22C12 22 11 14 6 12C11 9 12 2 12 2Z" fill="#AEC6CF"/>
+                <path d="M12 2C12 2 13 9 18 12C13 14 12 22 12 22C12 22 11 14 6 12C11 9 12 2 12 2Z" fill="#b2a8a7"/>
             </svg>
         </div>
 
         <!-- === CONTENT WRAPPER === -->
         <div class="relative z-10 px-5">
 
-            <!-- 1. HEADER & PROFILE SECTION -->
-            <header class="pt-12 pb-6 text-center relative flex flex-col items-center">
-                <!-- โปรไฟล์รูปภาพ (จัดให้อยู่ตรงกลาง) -->
-                <div class="relative inline-block mb-4 mx-auto">
-                    <div class="w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-pink-200 via-purple-200 to-blue-100 shadow-glow mx-auto">
+            <!-- 1. HEADER & PROFILE SECTION (พร้อมกรอบแบนเนอร์และพื้นหลังรองชื่อร้าน/รายละเอียด) -->
+            <header class="pt-6 pb-6 relative">
+                <div class="bg-white/95 backdrop-blur-md rounded-[30px] shadow-soft border-2 border-pink-300 relative">
+                    <!-- กรอบแบนเนอร์บริเวณรูปโปรไฟล์ -->
+                    <div class="relative h-32 sm:h-36 w-full rounded-t-[28px] overflow-hidden bg-gradient-to-r from-pink via-pink-200 to-pink-300/60 border-b-2 border-pink-300">
                         <img 
-                            id="view-avatar"
-                            src="https://i.postimg.cc/bwFBSd1p/IMG-5294.jpg" 
-                            onerror="this.src='https://placehold.co/200x200/F6F3F9/332E3A?text=SHOP'"
-                            alt="Profile Avatar" 
-                            class="w-full h-full object-cover rounded-full border-2 border-white"
+                            id="view-banner"
+                            src="https://placehold.co/800x300/f7e8eb/8e8a89?text=Chersailty+Banner" 
+                            onerror="this.style.display='none'"
+                            alt="Shop Banner" 
+                            class="w-full h-full object-cover"
                         >
+                        <!-- ไล่เงาบางๆ ด้านล่างแบนเนอร์ให้ดูละมุน -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-stone-900/10 via-transparent to-transparent pointer-events-none"></div>
                     </div>
-                    <!-- จุดสถานะออนไลน์ -->
-                    <span class="absolute bottom-1 right-1 w-5 h-5 bg-emerald-400 border-[3px] border-white rounded-full shadow-sm" title="ออนไลน์"></span>
-                </div>
 
-                <!-- ชื่อร้าน / ชื่อแบรนด์ -->
-                <div class="relative inline-block">
-                    <h1 id="view-shopName" class="font-heading text-3xl sm:text-4xl font-bold text-theme-textDark tracking-wide">
-                        Chersailty
-                    </h1>
-                    <!-- ดาววิบวับข้างชื่อ -->
-                    <svg class="absolute -top-2.5 -right-6 w-6 h-6 animate-pulseSoft" viewBox="0 0 24 24" fill="none">
-                        <path d="M12 2C12 2 13 9 18 12C13 14 12 22 12 22C12 22 11 14 6 12C11 9 12 2 12 2Z" fill="#FDB0C0"/>
-                    </svg>
-                </div>
+                    <!-- พื้นหลังสีขาวรองชื่อร้านและรายละเอียดต่างๆ ให้มองเห็นชัดเจน -->
+                    <div class="px-5 pb-6 flex flex-col items-center text-center relative">
+                        <!-- โปรไฟล์รูปภาพ (จัดให้อยู่ตรงกลางทับขอบแบนเนอร์) + ป๊อปอัปกรอบข้อความหูกระต่ายแสดงสถานะ -->
+                        <div class="relative inline-block -mt-12 mb-3.5 mx-auto">
+                            <!-- กรอบข้อความหูกระต่ายแสดงสถานะ Open🤍 / Closed💤 (คลิกเพื่อดูตารางเวลาเปิด-ปิดร้านได้) -->
+                            <button 
+                                type="button" 
+                                onclick="openHoursModal()" 
+                                title="คลิกดูเวลาเปิด-ปิดร้าน"
+                                class="bunny-bubble-wrap absolute -top-5 -right-14 sm:-right-16 z-20 cursor-pointer group focus:outline-none"
+                            >
+                                <div class="relative inline-flex items-center justify-center">
+                                    <!-- หูกระต่ายซ้ายและขวา -->
+                                    <span class="bunny-ear bunny-ear-left"></span>
+                                    <span class="bunny-ear bunny-ear-right"></span>
+                                    <!-- ตัวกรอบข้อความ -->
+                                    <div class="relative z-10 bg-white border-2 border-pink-300 group-hover:border-pink-400 rounded-full px-3.5 py-1.5 shadow-soft flex items-center gap-1.5 transition-colors">
+                                        <span id="view-bunnyStatusDot" class="w-2 h-2 rounded-full bg-stone-600 animate-pulse shrink-0"></span>
+                                        <span id="view-bunnyStatusText" class="text-[11px] font-semibold text-stone-700 whitespace-nowrap leading-none">Open🤍</span>
+                                    </div>
+                                    <!-- จุดฟองข้อความชี้ลงมารูปโปรไฟล์ -->
+                                    <span class="absolute -bottom-1.5 left-4 w-2.5 h-2.5 bg-white border-2 border-pink-300 rounded-full z-10"></span>
+                                    <span class="absolute -bottom-3 left-2 w-1.5 h-1.5 bg-white border border-pink-300 rounded-full z-10"></span>
+                                </div>
+                            </button>
 
-                <!-- คำโปรยใต้ชื่อ -->
-                <p id="view-subtitle" class="font-heading text-base text-theme-textMuted font-medium mt-1 mb-3">
-                    Contact & Official Links
-                </p>
-                <p id="view-bio" class="text-[14px] leading-relaxed text-theme-textDark max-w-[320px] mx-auto opacity-90 whitespace-pre-line">
-                    ร้านเฌอยินดีต้อนรับค่า🤍 เลือกช่องทางที่สะดวกเพื่อสอบถามหรือสั่งซื้อได้เลยนะคะ
-                </p>
+                            <!-- กรอบรูปโปรไฟล์ -->
+                            <div class="w-24 h-24 rounded-full p-1 bg-white shadow-glow mx-auto ring-4 ring-white">
+                                <div class="w-full h-full rounded-full p-0.5 bg-gradient-to-tr from-pink via-pink-300 to-pink-400">
+                                    <img 
+                                        id="view-avatar"
+                                        src="https://i.postimg.cc/bwFBSd1p/IMG-5294.jpg" 
+                                        onerror="this.src='https://placehold.co/200x200/f8ecef/6f6967?text=SHOP'"
+                                        alt="Profile Avatar" 
+                                        class="w-full h-full object-cover rounded-full border-2 border-white bg-pink-50"
+                                    >
+                                </div>
+                            </div>
+                            <!-- จุดสถานะที่มุมขวาล่างรูป (เปลี่ยนสีตามเวลาเปิด-ปิดร้าน) -->
+                            <span id="view-avatarDot" class="absolute bottom-1 right-1 w-5 h-5 bg-stone-600 border-[3px] border-white rounded-full shadow-sm" title="สถานะร้าน"></span>
+                        </div>
 
-                <!-- ป้ายสถานะเปิดรับออเดอร์ -->
-                <div class="mt-4 inline-flex items-center gap-2 bg-gradient-to-r from-pink-50 to-purple-50 border border-purple-100/80 px-4 py-1.5 rounded-full text-xs font-medium text-purple-800 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span id="view-statusText">Open 08:00 – 23:00 น.</span>
+                        <!-- ชื่อร้าน / ชื่อแบรนด์ -->
+                        <div class="relative inline-block">
+                            <h1 id="view-shopName" class="font-heading text-3xl sm:text-4xl font-bold text-stone-800 tracking-wide">
+                                Chersailty
+                            </h1>
+                            <!-- ดาววิบวับข้างชื่อ -->
+                            <svg class="absolute -top-2.5 -right-6 w-6 h-6 animate-pulseSoft" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2C12 2 13 9 18 12C13 14 12 22 12 22C12 22 11 14 6 12C11 9 12 2 12 2Z" fill="#bbb3b2"/>
+                            </svg>
+                        </div>
+
+                        <!-- คำโปรยใต้ชื่อ -->
+                        <p id="view-subtitle" class="font-heading text-sm sm:text-base text-stone-500 font-medium mt-0.5 mb-3">
+                            Contact & Official Links
+                        </p>
+
+                        <!-- กล่องพื้นรองรายละเอียดร้านให้อ่านง่ายชัดเจน -->
+                        <div class="w-full bg-pink-50/90 border border-pink-200 rounded-2xl px-4 py-3 mb-4">
+                            <p id="view-bio" class="text-[13.5px] leading-relaxed text-stone-700 whitespace-pre-line">
+                                ร้านเฌอยินดีต้อนรับค่า🤍 เลือกช่องทางที่สะดวกเพื่อสอบถามหรือสั่งซื้อได้เลยนะคะ
+                            </p>
+                        </div>
+
+                        <!-- ป้ายเวลาทำการ (กดเปิดป๊อปอัปเวลาเปิด-ปิดร้านได้) -->
+                        <button 
+                            type="button" 
+                            onclick="openHoursModal()" 
+                            class="inline-flex items-center gap-2 bg-pink-50 hover:bg-pink border-2 border-pink-300 px-4 py-1.5 rounded-full text-xs font-medium text-stone-700 shadow-sm transition active:scale-95"
+                        >
+                            <i class="fa-regular fa-clock text-pink-500"></i>
+                            <span id="view-statusText">Open 08:00 – 23:00 น.</span>
+                            <i class="fa-solid fa-chevron-down text-[9px] text-stone-400"></i>
+                        </button>
+                    </div>
                 </div>
             </header>
 
             <!-- 2. PRIMARY CTA (ช่องทางติดต่อหลักที่แนะนำ) -->
             <section class="mb-6">
-                <div class="glass-card p-5 rounded-[28px] shadow-soft border border-white/70 relative overflow-hidden">
+                <div class="glass-card p-5 rounded-[28px] shadow-soft border-2 border-pink-300 relative overflow-hidden">
                     <!-- ลายอุ้งเท้าแมวจางๆ มุมขวาบน -->
-                    <svg class="absolute -top-3 -right-3 w-16 h-16 opacity-[0.05] transform rotate-12 pointer-events-none" viewBox="0 0 100 100" fill="none">
-                        <path d="M30 60 Q50 90 70 60 Q80 40 50 45 Q20 40 30 60 Z" fill="#2E2A36"/>
-                        <circle cx="28" cy="30" r="10" fill="#2E2A36"/>
-                        <circle cx="50" cy="18" r="12" fill="#2E2A36"/>
-                        <circle cx="72" cy="30" r="10" fill="#2E2A36"/>
+                    <svg class="absolute -top-3 -right-3 w-16 h-16 opacity-[0.06] transform rotate-12 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                        <path d="M30 60 Q50 90 70 60 Q80 40 50 45 Q20 40 30 60 Z" fill="#6f6967"/>
+                        <circle cx="28" cy="30" r="10" fill="#6f6967"/>
+                        <circle cx="50" cy="18" r="12" fill="#6f6967"/>
+                        <circle cx="72" cy="30" r="10" fill="#6f6967"/>
                     </svg>
 
                     <div class="flex items-center justify-between mb-3 relative z-10">
-                        <span class="text-xs font-medium text-pink-500 bg-pink-50 px-3 py-1 rounded-full border border-pink-100">
-                            <i class="fa-solid fa-bolt mr-1"></i> <span id="view-primaryBadge">ตอบไวที่สุด</span>
+                        <span class="text-xs font-medium text-stone-700 bg-pink px-3 py-1 rounded-full border border-pink-300">
+                            <i class="fa-solid fa-bolt text-pink-500 mr-1"></i> <span id="view-primaryBadge">ตอบไวที่สุด</span>
                         </span>
-                        <button onclick="openModal('qrModal')" class="text-xs text-theme-textMuted hover:text-theme-textDark flex items-center gap-1 transition">
+                        <button onclick="openModal('qrModal')" class="text-xs text-stone-500 hover:text-stone-700 flex items-center gap-1 transition">
                             <i class="fa-solid fa-qrcode"></i> สแกน QR
                         </button>
                     </div>
 
                     <!-- ปุ่มแอดไลน์หลัก -->
-                    <a id="view-primaryUrl" href="https://lin.ee/z469SXq" target="_blank" rel="noopener noreferrer" class="w-full bg-theme-textDark text-white py-3.5 px-5 rounded-2xl font-medium text-[15px] flex justify-between items-center shadow-md hover:bg-[#25212A] active:scale-[0.98] transition-all relative overflow-hidden group">
+                    <a id="view-primaryUrl" href="https://lin.ee/z469SXq" target="_blank" rel="noopener noreferrer" class="w-full bg-gradient-to-r from-stone-600 to-stone-700 text-white py-3.5 px-5 rounded-2xl font-medium text-[15px] flex justify-between items-center shadow-md hover:from-stone-700 hover:to-stone-800 active:scale-[0.98] transition-all relative overflow-hidden group">
                         <div class="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
                         <span class="relative z-10 flex items-center gap-3">
                             <span class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center">
-                                <i class="fa-brands fa-line text-emerald-300 text-lg"></i>
+                                <i class="fa-brands fa-line text-pink text-lg"></i>
                             </span>
                             <span class="text-left">
                                 <span id="view-primaryTitle" class="block leading-tight">Line Official (สั่งซื้อ/สอบถาม)</span>
-                                <span id="view-primarySub" class="block text-[11px] text-gray-300 font-light">@000rfogz</span>
+                                <span id="view-primarySub" class="block text-[11px] text-pink-200 font-light">@000rfogz</span>
                             </span>
                         </span>
-                        <i class="fa-solid fa-chevron-right text-sm opacity-70 relative z-10 group-hover:translate-x-1 transition-transform"></i>
+                        <i class="fa-solid fa-chevron-right text-sm opacity-75 relative z-10 group-hover:translate-x-1 transition-transform"></i>
                     </a>
                 </div>
             </section>
 
             <!-- 3. SOCIAL CHANNELS LIST (ช่องทางโซเชียลทั้งหมด) -->
             <section class="mb-6">
-                <div class="glass-card p-5 rounded-[28px] shadow-soft border border-white/70">
-                    <h2 class="font-semibold text-[16px] mb-4 flex items-center gap-2 text-theme-textDark">
-                        <i class="fa-solid fa-paper-plane text-pink-400 bg-pink-50 p-2 rounded-full text-xs"></i>
+                <div class="glass-card p-5 rounded-[28px] shadow-soft border-2 border-pink-300">
+                    <h2 class="font-semibold text-[16px] mb-4 flex items-center gap-2 text-stone-700">
+                        <i class="fa-solid fa-paper-plane text-pink-500 bg-pink-200 p-2 rounded-full text-xs"></i>
                         <span id="view-socialHeading">ช่องทางโซเชียลมีเดีย</span>
                     </h2>
 
@@ -226,8 +399,8 @@
                     <div id="view-socialList" class="space-y-3"></div>
 
                     <!-- ปุ่มเปิด Pop-up ลิงก์เพิ่มเติม -->
-                    <button onclick="openModal('extraLinksModal')" class="w-full mt-4 bg-gradient-to-r from-theme-btnBg to-pink-50 hover:from-purple-100/60 hover:to-pink-100/60 border border-purple-100 text-theme-textDark py-3 rounded-2xl font-medium text-[14px] flex justify-center items-center gap-2 transition-all active:scale-[0.98] shadow-sm">
-                        <i class="fa-solid fa-star text-yellow-400"></i>
+                    <button onclick="openModal('extraLinksModal')" class="w-full mt-4 bg-gradient-to-r from-pink-200 to-pink hover:from-pink hover:to-pink-300/60 border border-pink-300 text-stone-700 py-3 rounded-2xl font-medium text-[14px] flex justify-center items-center gap-2 transition-all active:scale-[0.98] shadow-sm">
+                        <i class="fa-solid fa-star text-pink-500"></i>
                         <span id="view-extraBtnText">ดูลิงก์ผลงาน / รีวิวเพิ่มเติม</span>
                         <i class="fa-solid fa-chevron-right text-xs opacity-60"></i>
                     </button>
@@ -236,33 +409,33 @@
 
             <!-- 4. SCROLLABLE INFO CARDS SECTION (การ์ดหัวข้อ & คำอธิบายแบบเลื่อนได้) -->
             <section class="mb-8 relative">
-                <!-- น้องแมวแอบมองมุมขวาบนของการ์ด -->
+                <!-- น้องแมวแอบมองมุมขวาบนของการ์ด (โทนสี Warm Stone & Dusty Pink) -->
                 <div class="absolute -top-7 right-4 w-14 h-14 z-0">
                     <svg viewBox="0 0 100 100" fill="none" class="drop-shadow-sm hover:-translate-y-1 transition-transform duration-300 cursor-pointer">
-                        <path d="M20 50 L30 20 L50 40 L70 20 L80 50" fill="#2E2A36"/>
-                        <path d="M20 50 Q50 30 80 50 L80 100 L20 100 Z" fill="#2E2A36"/>
-                        <ellipse cx="40" cy="65" rx="5" ry="6" fill="#E8D1EE"/>
-                        <ellipse cx="60" cy="65" rx="5" ry="6" fill="#E8D1EE"/>
+                        <path d="M20 50 L30 20 L50 40 L70 20 L80 50" fill="#6f6967"/>
+                        <path d="M20 50 Q50 30 80 50 L80 100 L20 100 Z" fill="#6f6967"/>
+                        <ellipse cx="40" cy="65" rx="5" ry="6" fill="#f7e8eb"/>
+                        <ellipse cx="60" cy="65" rx="5" ry="6" fill="#f7e8eb"/>
                         <circle cx="41" cy="63" r="1.5" fill="#FFFFFF"/>
                         <circle cx="61" cy="63" r="1.5" fill="#FFFFFF"/>
-                        <ellipse cx="30" cy="75" rx="5" ry="3" fill="#FFB6C1" opacity="0.8"/>
-                        <ellipse cx="70" cy="75" rx="5" ry="3" fill="#FFB6C1" opacity="0.8"/>
-                        <path d="M47 75 Q50 78 53 75" stroke="#E8D1EE" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        <ellipse cx="30" cy="75" rx="5" ry="3" fill="#bbb3b2" opacity="0.85"/>
+                        <ellipse cx="70" cy="75" rx="5" ry="3" fill="#bbb3b2" opacity="0.85"/>
+                        <path d="M47 75 Q50 78 53 75" stroke="#f7e8eb" stroke-width="2" stroke-linecap="round" fill="none"/>
                     </svg>
                 </div>
 
-                <div class="glass-card p-5 rounded-[28px] shadow-soft border border-white/70 relative z-10">
+                <div class="glass-card p-5 rounded-[28px] shadow-soft border-2 border-pink-300 relative z-10">
                     <!-- หัวข้อ + ปุ่มเลื่อนซ้ายขวา -->
                     <div class="flex items-center justify-between mb-3.5">
-                        <h2 class="font-semibold text-[16px] flex items-center gap-2 text-theme-textDark">
-                            <i class="fa-solid fa-book-open text-purple-400 bg-purple-50 p-2 rounded-full text-xs"></i>
+                        <h2 class="font-semibold text-[16px] flex items-center gap-2 text-stone-700">
+                            <i class="fa-solid fa-book-open text-pink-500 bg-pink-200 p-2 rounded-full text-xs"></i>
                             <span id="view-infoHeading">ข้อมูล & รายละเอียดสำคัญ</span>
                         </h2>
                         <div class="flex items-center gap-1.5">
-                            <button onclick="scrollInfoCards(-1)" aria-label="เลื่อนซ้าย" class="w-7 h-7 rounded-full bg-white border border-purple-100 text-theme-textMuted hover:text-theme-textDark hover:bg-pink-50 flex items-center justify-center transition active:scale-90 shadow-sm">
+                            <button onclick="scrollInfoCards(-1)" aria-label="เลื่อนซ้าย" class="w-7 h-7 rounded-full bg-white border border-pink-300 text-stone-500 hover:text-stone-700 hover:bg-pink-200 flex items-center justify-center transition active:scale-90 shadow-sm">
                                 <i class="fa-solid fa-chevron-left text-[10px]"></i>
                             </button>
-                            <button onclick="scrollInfoCards(1)" aria-label="เลื่อนขวา" class="w-7 h-7 rounded-full bg-white border border-purple-100 text-theme-textMuted hover:text-theme-textDark hover:bg-pink-50 flex items-center justify-center transition active:scale-90 shadow-sm">
+                            <button onclick="scrollInfoCards(1)" aria-label="เลื่อนขวา" class="w-7 h-7 rounded-full bg-white border border-pink-300 text-stone-500 hover:text-stone-700 hover:bg-pink-200 flex items-center justify-center transition active:scale-90 shadow-sm">
                                 <i class="fa-solid fa-chevron-right text-[10px]"></i>
                             </button>
                         </div>
@@ -277,8 +450,8 @@
                     <div id="view-infoDots" class="flex justify-center items-center gap-1.5 mt-2.5"></div>
 
                     <!-- หมายเหตุท้ายกล่อง -->
-                    <div id="view-infoNote" class="mt-4 text-[12px] text-theme-textMuted leading-relaxed bg-theme-noteBg p-3 rounded-2xl text-center border border-gray-100/60">
-                        <i class="fa-solid fa-circle-info text-pink-300 mr-1"></i>
+                    <div id="view-infoNote" class="mt-4 text-[12px] text-stone-500 leading-relaxed bg-pink-50 p-3 rounded-2xl text-center border border-pink-300/70">
+                        <i class="fa-solid fa-circle-info text-pink-500 mr-1"></i>
                         รบกวนอ่านรายละเอียดให้ถี่ถ้วนก่อนสั่งซื้อนะคะ ✨
                     </div>
                 </div>
@@ -288,26 +461,26 @@
             <section class="mt-10 mb-6 flex flex-col items-center relative">
                 <!-- Cute Cat SVG -->
                 <div class="mb-3 relative">
-                    <div class="absolute inset-0 bg-purple-200 rounded-full blur-xl opacity-40"></div>
+                    <div class="absolute inset-0 bg-pink-300 rounded-full blur-xl opacity-50"></div>
                     <svg class="relative z-10 hover:rotate-12 transition-transform duration-300 cursor-pointer" width="56" height="56" viewBox="0 0 60 60" fill="none">
-                        <path d="M14 16 L20 28 C20 28, 30 25, 40 28 L46 16 L48 34 C50 46, 44 52, 30 52 C16 52, 10 46, 12 34 Z" fill="#2E2A36"/>
-                        <ellipse cx="22" cy="36" rx="3.5" ry="3" fill="#E8D1EE" />
-                        <ellipse cx="38" cy="36" rx="3.5" ry="3" fill="#E8D1EE" />
+                        <path d="M14 16 L20 28 C20 28, 30 25, 40 28 L46 16 L48 34 C50 46, 44 52, 30 52 C16 52, 10 46, 12 34 Z" fill="#6f6967"/>
+                        <ellipse cx="22" cy="36" rx="3.5" ry="3" fill="#f7e8eb" />
+                        <ellipse cx="38" cy="36" rx="3.5" ry="3" fill="#f7e8eb" />
                         <circle cx="23" cy="35" r="1" fill="#FFFFFF" />
                         <circle cx="39" cy="35" r="1" fill="#FFFFFF" />
-                        <path d="M28 42 Q30 44 32 42" stroke="#E8D1EE" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        <path d="M28 42 Q30 44 32 42" stroke="#f7e8eb" stroke-width="2" stroke-linecap="round" fill="none"/>
                     </svg>
                 </div>
 
                 <!-- Footer Pill & Credit -->
                 <footer class="text-center flex flex-col items-center">
-                    <p class="text-theme-textDark font-medium flex items-center justify-center gap-2 text-[14px] bg-white/60 inline-flex px-5 py-2 rounded-full backdrop-blur-sm border border-white shadow-sm">
-                        <span class="text-yellow-400 animate-pulseSoft">✨</span>
+                    <p class="text-stone-700 font-medium flex items-center justify-center gap-2 text-[14px] bg-white/85 inline-flex px-5 py-2 rounded-full backdrop-blur-sm border border-pink-300 shadow-sm">
+                        <i class="fa-solid fa-sparkles text-pink-500 animate-pulseSoft text-xs"></i>
                         <span id="view-footerText">Thank for all support</span>
-                        <span class="text-yellow-400 animate-pulseSoft">✨</span>
+                        <i class="fa-solid fa-heart text-pink-400 animate-pulseSoft text-xs"></i>
                     </p>
                     <!-- ข้อความเครดิตร้านตัวเล็กด้านล่างสุด -->
-                    <p id="view-creditText" class="mt-4 text-[11px] text-theme-textMuted/70 font-light tracking-wide">
+                    <p id="view-creditText" class="mt-4 text-[11px] text-stone-400 font-light tracking-wide">
                         © 2026 Chersailty. All rights reserved.
                     </p>
                 </footer>
@@ -315,19 +488,17 @@
         </div>
     </main>
 
-    <!-- === ย้าย MODAL ทั้งหมดออกมาอยู่นอก <main> เพื่อให้คลิกและแสดงผลได้เต็มหน้าจอบนมือถือทุกรุ่น === -->
-
     <!-- === MODAL 1: ลิงก์เพิ่มเติม / ผลงาน & รีวิว === -->
     <div id="extraLinksModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 transition-opacity duration-300 opacity-0 pointer-events-none">
-        <div class="absolute inset-0 bg-black/45 backdrop-blur-sm" onclick="closeModal('extraLinksModal')"></div>
+        <div class="absolute inset-0 bg-stone-900/40 backdrop-blur-sm" onclick="closeModal('extraLinksModal')"></div>
         
-        <div class="modal-box glass-panel w-full max-w-[420px] rounded-[32px] p-6 relative z-10 transform scale-95 transition-all duration-300 shadow-2xl border border-white/60 flex flex-col max-h-[85vh]">
-            <button onclick="closeModal('extraLinksModal')" class="absolute top-4 right-4 w-8 h-8 bg-gray-100/80 rounded-full flex items-center justify-center text-gray-500 hover:bg-pink-100 hover:text-pink-500 transition-colors">
+        <div class="modal-box glass-panel w-full max-w-[420px] rounded-[32px] p-6 relative z-10 transform scale-95 transition-all duration-300 shadow-2xl border-2 border-pink-300 flex flex-col max-h-[85vh]">
+            <button onclick="closeModal('extraLinksModal')" class="absolute top-4 right-4 w-8 h-8 bg-pink-50 rounded-full flex items-center justify-center text-stone-500 hover:bg-pink hover:text-stone-700 transition-colors">
                 <i class="fa-solid fa-times"></i>
             </button>
 
-            <h3 class="font-sans text-lg font-bold text-center mb-5 mt-1 text-theme-textDark flex items-center justify-center gap-2">
-                <i class="fa-solid fa-layer-group text-pink-400"></i>
+            <h3 class="font-sans text-lg font-bold text-center mb-5 mt-1 text-stone-700 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-layer-group text-pink-500"></i>
                 <span id="view-extraModalTitle">ลิงก์เพิ่มเติม</span>
             </h3>
 
@@ -337,50 +508,92 @@
 
     <!-- === MODAL 2: สแกน QR CODE === -->
     <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 transition-opacity duration-300 opacity-0 pointer-events-none">
-        <div class="absolute inset-0 bg-black/45 backdrop-blur-sm" onclick="closeModal('qrModal')"></div>
+        <div class="absolute inset-0 bg-stone-900/40 backdrop-blur-sm" onclick="closeModal('qrModal')"></div>
         
-        <div class="modal-box glass-panel w-full max-w-[340px] rounded-[32px] p-6 relative z-10 transform scale-95 transition-all duration-300 shadow-2xl border border-white/60 text-center">
-            <button onclick="closeModal('qrModal')" class="absolute top-4 right-4 w-8 h-8 bg-gray-100/80 rounded-full flex items-center justify-center text-gray-500 hover:bg-pink-100 hover:text-pink-500 transition-colors">
+        <div class="modal-box glass-panel w-full max-w-[340px] rounded-[32px] p-6 relative z-10 transform scale-95 transition-all duration-300 shadow-2xl border-2 border-pink-300 text-center">
+            <button onclick="closeModal('qrModal')" class="absolute top-4 right-4 w-8 h-8 bg-pink-50 rounded-full flex items-center justify-center text-stone-500 hover:bg-pink hover:text-stone-700 transition-colors">
                 <i class="fa-solid fa-times"></i>
             </button>
 
-            <h3 id="view-qrTitle" class="font-sans text-lg font-bold text-theme-textDark mt-1 mb-1">สแกนเพิ่มเพื่อน Line</h3>
-            <p id="view-qrSubtitle" class="text-xs text-theme-textMuted mb-4">สแกน QR Code ด้านล่างเพื่อทักหาแอดมินได้เลยค่ะ</p>
+            <h3 id="view-qrTitle" class="font-sans text-lg font-bold text-stone-700 mt-1 mb-1">สแกนเพิ่มเพื่อน Line</h3>
+            <p id="view-qrSubtitle" class="text-xs text-stone-500 mb-4">สแกน QR Code ด้านล่างเพื่อทักหาแอดมินได้เลยค่ะ</p>
 
             <!-- กรอบ QR Code -->
-            <div class="bg-white p-4 rounded-2xl border border-pink-100 shadow-inner inline-block mb-4">
+            <div class="bg-white p-4 rounded-2xl border-2 border-pink-300 shadow-inner inline-block mb-4">
                 <img 
                     id="view-qrImage"
                     src="https://i.postimg.cc/hvPL01qd/IMG-4402.png" 
-                    onerror="this.src='https://placehold.co/180x180/FAFAFC/332E3A?text=QR+CODE'"
+                    onerror="this.src='https://placehold.co/180x180/faf7f8/6f6967?text=QR+CODE'"
                     alt="Line QR Code" 
                     class="w-44 h-44 rounded-xl object-contain"
                 >
             </div>
 
-            <div class="text-sm font-medium text-theme-textDark mb-3">ID: <span id="view-qrIdText">@000rfogz</span></div>
-            <button onclick="copyPrimaryId()" class="w-full bg-theme-textDark text-white py-2.5 rounded-xl text-sm font-medium hover:bg-[#25212A] active:scale-95 transition">
+            <div class="text-sm font-medium text-stone-700 mb-3">ID: <span id="view-qrIdText">@000rfogz</span></div>
+            <button onclick="copyPrimaryId()" class="w-full bg-gradient-to-r from-pink-400 to-pink-500 text-white py-2.5 rounded-xl text-sm font-medium hover:from-pink-500 hover:to-stone-600 active:scale-95 transition shadow-sm">
                 คัดลอก ID
             </button>
         </div>
     </div>
 
+    <!-- === MODAL 3: ป๊อปอัปตารางเวลาเปิด-ปิดร้านทั้ง 7 วัน === -->
+    <div id="hoursModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 transition-opacity duration-300 opacity-0 pointer-events-none">
+        <div class="absolute inset-0 bg-stone-900/40 backdrop-blur-sm" onclick="closeModal('hoursModal')"></div>
+        
+        <div class="modal-box glass-panel w-full max-w-[360px] rounded-[32px] p-6 relative z-10 transform scale-95 transition-all duration-300 shadow-2xl border-2 border-pink-300 space-y-4">
+            <button onclick="closeModal('hoursModal')" class="absolute top-4 right-4 w-8 h-8 bg-pink-50 rounded-full flex items-center justify-center text-stone-500 hover:bg-pink hover:text-stone-700 transition-colors">
+                <i class="fa-solid fa-times"></i>
+            </button>
+
+            <div class="flex items-center gap-3 pr-8">
+                <div class="w-10 h-10 rounded-full bg-pink-200 border border-pink-300 text-pink-500 flex items-center justify-center shrink-0">
+                    <i class="fa-regular fa-clock text-base"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-stone-700 leading-tight">เวลาเปิด-ปิดร้าน</h3>
+                    <div class="flex items-center gap-1.5 mt-1">
+                        <span class="text-[11px] text-stone-500">สถานะตอนนี้:</span>
+                        <span id="modal-hours-status" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-pink text-stone-700 border border-pink-300">Open🤍</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- รายการเวลาทำการทั้ง 7 วัน -->
+            <div id="modal-hours-list" class="space-y-1.5"></div>
+
+            <p class="text-[11px] text-center text-stone-400 pt-1">
+                นอกเวลาทำการสามารถทักแชททิ้งไว้ได้นะคะ แอดมินจะรีบตอบกลับเมื่อเปิดร้านค่ะ 🤍
+            </p>
+        </div>
+    </div>
+
     <!-- === TOAST NOTIFICATION (แจ้งเตือนแบบน่ารัก แทน alert) === -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-theme-textDark text-white text-sm px-5 py-2.5 rounded-full shadow-float opacity-0 pointer-events-none transition-all duration-300 translate-y-3 whitespace-nowrap">
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-stone-700 text-white text-sm px-5 py-2.5 rounded-full shadow-float opacity-0 pointer-events-none transition-all duration-300 translate-y-3 whitespace-nowrap">
         คัดลอกเรียบร้อยแล้ว ✨
     </div>
 
-    <!-- === JAVASCRIPT: ข้อมูลเว็บไซต์, การแสดงผล และการ์ดเลื่อนได้ === -->
+    <!-- === JAVASCRIPT: ข้อมูลเว็บไซต์, สถานะเปิด-ปิดร้าน, การ์ดเลื่อนได้ และเอฟเฟกต์กดหน้าจอ === -->
     <script>
-        // ข้อมูลของเว็บไซต์ทั้งหมด (สามารถแก้ไขข้อมูลร้าน ลิงก์ และรูปภาพได้จากตรงนี้เลยค่ะ)
+        // ข้อมูลของเว็บไซต์ทั้งหมด (สามารถแก้ไขข้อมูลร้าน ลิงก์ และเวลาเปิด-ปิดร้านได้จากตรงนี้เลยค่ะ)
         const siteData = {
             profile: {
+                banner: 'https://i.postimg.cc/WbZs6Ptm/IMG-0387.jpg', // เปลี่ยนลิงก์รูปแบนเนอร์ตรงนี้ได้เลยค่ะ
                 avatar: 'https://i.postimg.cc/bwFBSd1p/IMG-5294.jpg',
                 shopName: 'Chersailty',
                 subtitle: 'Contact & Official Links',
                 bio: 'ร้านเฌอยินดีต้อนรับค่า🤍 เลือกช่องทางที่สะดวกเพื่อสอบถามหรือสั่งซื้อได้เลยนะคะ',
                 statusText: 'Open 08:00 – 23:00 น.'
             },
+            // ตารางเวลาเปิด-ปิดร้านแต่ละวัน (0 = อาทิตย์, 1 = จันทร์, ..., 6 = เสาร์)
+            openingHours: [
+                { dayIndex: 1, name: 'วันจันทร์',    open: true, start: '08:00', end: '23:00' },
+                { dayIndex: 2, name: 'วันอังคาร',   open: true, start: '08:00', end: '23:00' },
+                { dayIndex: 3, name: 'วันพุธ',      open: true, start: '08:00', end: '23:00' },
+                { dayIndex: 4, name: 'วันพฤหัสบดี', open: true, start: '08:00', end: '23:00' },
+                { dayIndex: 5, name: 'วันศุกร์',    open: true, start: '08:00', end: '23:00' },
+                { dayIndex: 6, name: 'วันเสาร์',    open: true, start: '08:00', end: '23:00' },
+                { dayIndex: 0, name: 'วันอาทิตย์',  open: true, start: '08:00', end: '23:00' }
+            ],
             primary: {
                 badge: 'ตอบไวที่สุด',
                 title: 'Line Official (สั่งซื้อ/สอบถาม)',
@@ -392,15 +605,16 @@
             },
             socialHeading: 'ช่องทางโซเชียลมีเดีย',
             socials: [
+                { name: 'Line', desc: 'ไลน์ร้าน (สำรอง)', url: 'https://lin.ee/RlPTXdA', platform: 'line' },
                 { name: 'Facebook', desc: 'เช็คเครดิต & ทักแชท', url: 'https://www.facebook.com/share/1CJTzhb4dz/?mibextid=wwXIfr', platform: 'facebook' },
                 { name: 'Instagram', desc: '@chersailty · อัพเดทแอคว่าง & รีวิว', url: 'https://www.instagram.com/chersailty', platform: 'instagram' },
-                { name: 'X (Twitter)', desc: 'อัพเดทแอคใหม่ๆ & อัปเดตสถานะแอค', url: 'https://x.com/kkarisq?s=11', platform: 'x' }
+                { name: 'X (Twitter)', desc: 'อัพเดทแอคใหม่ๆ & อัปเดตสถานะแอค', url: 'https://x.com/kkarisq?s=11', platform: 'x-twitter' }
             ],
             extraBtnText: 'ดูลิงก์ผลงาน / รีวิวเพิ่มเติม',
             extraModalTitle: 'ลิงก์เพิ่มเติม',
             extraLinks: [
                 { title: 'รวมรีวิวจากลูกค้าจริง', url: 'https://chersailtycredit.12ngundev.workers.dev/', color: 'pink' },
-                { title: 'อัลบั้มตัวอย่างผลงาน', url: 'https://facebook.com', color: 'purple' }
+                { title: 'อัลบั้มตัวอย่างผลงาน', url: 'https://facebook.com', color: 'stone' }
             ],
             infoHeading: 'ข้อมูล & รายละเอียดสำคัญ',
             infoNote: 'รบกวนอ่านรายละเอียดให้ถี่ถ้วนก่อนสั่งซื้อนะคะ ✨',
@@ -425,26 +639,29 @@
             creditText: '© 2026 Chersailty. All rights reserved.'
         };
 
-        // สไตล์ไอคอนของแต่ละแพลตฟอร์มโซเชียล (เพิ่ม key 'x' ให้แสดงโลโก้ X ถูกต้อง)
+        // สไตล์ไอคอนของแต่ละแพลตฟอร์มโซเชียล (ปรับสีเข้าโทน Dusty Pink & Stone และใช้ fa-square-x-twitter สำหรับ X)
         const platformStyles = {
-            facebook:  { icon: 'fa-brands fa-facebook',   bg: 'bg-blue-50',    text: 'text-blue-500',       hover: 'hover:bg-blue-50/50',   arrow: 'group-hover:text-blue-400' },
-            instagram: { icon: 'fa-brands fa-instagram',  bg: 'bg-pink-50',    text: 'text-pink-500',       hover: 'hover:bg-pink-50/60',   arrow: 'group-hover:text-pink-400' },
-            tiktok:    { icon: 'fa-brands fa-tiktok',     bg: 'bg-gray-100',   text: 'text-theme-textDark', hover: 'hover:bg-purple-50/60', arrow: 'group-hover:text-purple-400' },
-            twitter:   { icon: 'fa-brands fa-x-twitter',  bg: 'bg-sky-50',     text: 'text-sky-500',        hover: 'hover:bg-sky-50/60',    arrow: 'group-hover:text-sky-400' },
-            x:         { icon: 'fa-brands fa-x-twitter',  bg: 'bg-sky-50',     text: 'text-sky-500',        hover: 'hover:bg-sky-50/60',    arrow: 'group-hover:text-sky-400' },
-            line:      { icon: 'fa-brands fa-line',       bg: 'bg-emerald-50', text: 'text-emerald-500',    hover: 'hover:bg-emerald-50/60',arrow: 'group-hover:text-emerald-400' },
-            youtube:   { icon: 'fa-brands fa-youtube',    bg: 'bg-red-50',     text: 'text-red-500',        hover: 'hover:bg-red-50/60',    arrow: 'group-hover:text-red-400' },
-            shop:      { icon: 'fa-solid fa-bag-shopping',bg: 'bg-orange-50',  text: 'text-orange-500',     hover: 'hover:bg-orange-50/60', arrow: 'group-hover:text-orange-400' },
-            web:       { icon: 'fa-solid fa-globe',       bg: 'bg-purple-50',  text: 'text-purple-500',     hover: 'hover:bg-purple-50/60', arrow: 'group-hover:text-purple-400' }
+            facebook:    { icon: 'fa-brands fa-facebook',          bg: 'bg-pink-50',   text: 'text-stone-600', hover: 'hover:bg-pink-200/70', arrow: 'group-hover:text-stone-700' },
+            instagram:   { icon: 'fa-brands fa-instagram',         bg: 'bg-pink-200',  text: 'text-pink-600',  hover: 'hover:bg-pink-200/70', arrow: 'group-hover:text-stone-700' },
+            tiktok:      { icon: 'fa-brands fa-tiktok',            bg: 'bg-pink-50',   text: 'text-stone-700', hover: 'hover:bg-pink-200/70', arrow: 'group-hover:text-stone-700' },
+            twitter:     { icon: 'fa-brands fa-square-x-twitter',  bg: 'bg-pink-50',   text: 'text-stone-700', hover: 'hover:bg-pink-200/70', arrow: 'group-hover:text-stone-700' },
+            x:           { icon: 'fa-brands fa-square-x-twitter',  bg: 'bg-pink-50',   text: 'text-stone-700', hover: 'hover:bg-pink-200/70', arrow: 'group-hover:text-stone-700' },
+            'x-twitter': { icon: 'fa-brands fa-square-x-twitter',  bg: 'bg-pink-50',   text: 'text-stone-700', hover: 'hover:bg-pink-200/70', arrow: 'group-hover:text-stone-700' },
+            line:        { icon: 'fa-brands fa-line',              bg: 'bg-pink',      text: 'text-stone-700', hover: 'hover:bg-pink-200/70', arrow: 'group-hover:text-stone-700' },
+            youtube:     { icon: 'fa-brands fa-youtube',           bg: 'bg-pink-50',   text: 'text-pink-500',  hover: 'hover:bg-pink-200/70', arrow: 'group-hover:text-stone-700' },
+            shop:        { icon: 'fa-solid fa-bag-shopping',       bg: 'bg-pink-200',  text: 'text-stone-600', hover: 'hover:bg-pink-200/70', arrow: 'group-hover:text-stone-700' },
+            web:         { icon: 'fa-solid fa-globe',              bg: 'bg-pink-50',   text: 'text-stone-600', hover: 'hover:bg-pink-200/70', arrow: 'group-hover:text-stone-700' }
         };
 
-        // สีของลิงก์เพิ่มเติมใน Pop-up
+        // สีของลิงก์เพิ่มเติมใน Pop-up (โทน Dusty Pink & Stone)
         const extraColorStyles = {
-            pink:   { icon: 'fa-solid fa-heart text-pink-300 group-hover:text-pink-500',       border: 'border-pink-100/70 hover:bg-pink-50/70' },
-            purple: { icon: 'fa-solid fa-images text-purple-300 group-hover:text-purple-500',  border: 'border-purple-100/70 hover:bg-purple-50/70' },
-            blue:   { icon: 'fa-solid fa-bag-shopping text-blue-300 group-hover:text-blue-500',border: 'border-blue-100/70 hover:bg-blue-50/70' }
+            pink:  { icon: 'fa-solid fa-heart text-pink-400 group-hover:text-stone-600',  border: 'border-pink-300 hover:bg-pink-200/60' },
+            stone: { icon: 'fa-solid fa-images text-stone-400 group-hover:text-stone-700', border: 'border-pink-300 hover:bg-pink-200/60' }
         };
 
+        /**
+         * ป้องกัน XSS เมื่อแสดงข้อความใน HTML
+         */
         function escapeHtml(str) {
             return String(str || '')
                 .replace(/&/g, '&amp;')
@@ -454,14 +671,111 @@
                 .replace(/'/g, '&#039;');
         }
 
+        /**
+         * ตรวจสอบว่าร้านเปิดอยู่ในเวลาปัจจุบันหรือไม่ (อิงตาม siteData.openingHours)
+         */
+        function checkShopOpenNow() {
+            const now = new Date();
+            const todayIdx = now.getDay();
+            const todayCfg = (siteData.openingHours || []).find(d => d.dayIndex === todayIdx);
+            if (!todayCfg || !todayCfg.open) return false;
+
+            const [sh, sm] = todayCfg.start.split(':').map(Number);
+            const [eh, em] = todayCfg.end.split(':').map(Number);
+            const nowMins = now.getHours() * 60 + now.getMinutes();
+            const startMins = sh * 60 + sm;
+            const endMins = eh * 60 + em;
+
+            if (endMins >= startMins) {
+                return nowMins >= startMins && nowMins < endMins;
+            }
+            return nowMins >= startMins || nowMins < endMins;
+        }
+
+        /**
+         * อัปเดตสถานะในกรอบข้อความหูกระต่าย (Open🤍 / Closed💤) และจุดสถานะบนรูปโปรไฟล์
+         */
+        function updateShopStatusUI() {
+            const isOpen = checkShopOpenNow();
+            const bunnyText = document.getElementById('view-bunnyStatusText');
+            const bunnyDot = document.getElementById('view-bunnyStatusDot');
+            const avatarDot = document.getElementById('view-avatarDot');
+
+            if (isOpen) {
+                bunnyText.textContent = 'Open🤍';
+                bunnyDot.className = 'w-2 h-2 rounded-full bg-stone-600 animate-pulse shrink-0';
+                avatarDot.className = 'absolute bottom-1 right-1 w-5 h-5 bg-stone-600 border-[3px] border-white rounded-full shadow-sm';
+                avatarDot.title = 'Open🤍';
+            } else {
+                bunnyText.textContent = 'Closed💤';
+                bunnyDot.className = 'w-2 h-2 rounded-full bg-pink-400 shrink-0';
+                avatarDot.className = 'absolute bottom-1 right-1 w-5 h-5 bg-pink-400 border-[3px] border-white rounded-full shadow-sm';
+                avatarDot.title = 'Closed💤';
+            }
+        }
+
+        /**
+         * เปิดป๊อปอัปแสดงตารางเวลาเปิด-ปิดร้านทั้ง 7 วัน
+         */
+        function openHoursModal() {
+            const isOpen = checkShopOpenNow();
+            const todayIdx = new Date().getDay();
+            const badge = document.getElementById('modal-hours-status');
+
+            if (isOpen) {
+                badge.textContent = 'Open🤍';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-pink text-stone-700 border border-pink-300';
+            } else {
+                badge.textContent = 'Closed💤';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-pink-50 text-stone-500 border border-pink-300';
+            }
+
+            const listEl = document.getElementById('modal-hours-list');
+            listEl.innerHTML = (siteData.openingHours || []).map(day => {
+                const isToday = day.dayIndex === todayIdx;
+                const rowClass = isToday
+                    ? 'bg-pink border-2 border-pink-400/70 text-stone-700 font-semibold'
+                    : 'bg-pink-50 border border-pink-300/80 text-stone-600 font-normal';
+
+                const timeHtml = day.open
+                    ? `<span class="text-xs font-medium text-stone-700">${escapeHtml(day.start)} – ${escapeHtml(day.end)} น.</span>`
+                    : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white text-stone-400 border border-pink-300">Closed💤</span>`;
+
+                return `
+                    <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs ${rowClass}">
+                        <div class="flex items-center gap-1.5">
+                            <span>${escapeHtml(day.name)}</span>
+                            ${isToday ? '<span class="px-2 py-0.5 rounded-full bg-white text-[10px] font-semibold text-stone-600 border border-pink-300">วันนี้</span>' : ''}
+                        </div>
+                        <div>${timeHtml}</div>
+                    </div>
+                `;
+            }).join('');
+
+            openModal('hoursModal');
+        }
+
+        /**
+         * แสดงผลข้อมูลทั้งหมดบนหน้าเว็บไซต์
+         */
         function renderSite() {
-            // 1. Profile
+            // 1. Profile & Banner
             document.title = `${siteData.profile.shopName} - ช่องทางการติดต่อ`;
-            document.getElementById('view-avatar').src = siteData.profile.avatar || 'https://placehold.co/200x200/FFE4EC/332E3A?text=LOGO';
+            const bannerEl = document.getElementById('view-banner');
+            if (bannerEl) {
+                if (siteData.profile.banner) {
+                    bannerEl.src = siteData.profile.banner;
+                    bannerEl.style.display = 'block';
+                } else {
+                    bannerEl.style.display = 'none';
+                }
+            }
+            document.getElementById('view-avatar').src = siteData.profile.avatar || 'https://placehold.co/200x200/f8ecef/6f6967?text=LOGO';
             document.getElementById('view-shopName').textContent = siteData.profile.shopName;
             document.getElementById('view-subtitle').textContent = siteData.profile.subtitle;
             document.getElementById('view-bio').textContent = siteData.profile.bio;
             document.getElementById('view-statusText').textContent = siteData.profile.statusText;
+            updateShopStatusUI();
 
             // 2. Primary CTA & QR Modal
             document.getElementById('view-primaryBadge').textContent = siteData.primary.badge;
@@ -470,7 +784,7 @@
             document.getElementById('view-primaryUrl').href = siteData.primary.url || '#';
             document.getElementById('view-qrTitle').textContent = siteData.primary.qrTitle;
             document.getElementById('view-qrSubtitle').textContent = siteData.primary.qrSubtitle;
-            document.getElementById('view-qrImage').src = siteData.primary.qrImage || 'https://placehold.co/180x180/FAFAFC/332E3A?text=QR+CODE';
+            document.getElementById('view-qrImage').src = siteData.primary.qrImage || 'https://placehold.co/180x180/faf7f8/6f6967?text=QR+CODE';
             document.getElementById('view-qrIdText').textContent = siteData.primary.sub;
 
             // 3. Socials
@@ -479,17 +793,17 @@
             socialListEl.innerHTML = (siteData.socials || []).map(item => {
                 const st = platformStyles[item.platform] || platformStyles.web;
                 return `
-                    <a href="${escapeHtml(item.url || '#')}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-white/90 ${st.hover} border border-gray-100/90 p-3.5 rounded-2xl shadow-sm transition-all active:scale-[0.98] group">
+                    <a href="${escapeHtml(item.url || '#')}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-white ${st.hover} border border-pink-300 p-3.5 rounded-2xl shadow-sm transition-all active:scale-[0.98] group">
                         <div class="flex items-center gap-3.5 min-w-0">
-                            <div class="w-10 h-10 rounded-xl ${st.bg} ${st.text} flex items-center justify-center text-lg flex-shrink-0 group-hover:scale-105 transition-transform">
+                            <div class="w-10 h-10 rounded-xl ${st.bg} ${st.text} border border-pink-300/70 flex items-center justify-center text-lg flex-shrink-0 group-hover:scale-105 transition-transform">
                                 <i class="${st.icon}"></i>
                             </div>
                             <div class="min-w-0">
-                                <div class="font-medium text-[15px] text-theme-textDark leading-tight truncate">${escapeHtml(item.name)}</div>
-                                <div class="text-xs text-theme-textMuted mt-0.5 truncate">${escapeHtml(item.desc)}</div>
+                                <div class="font-medium text-[15px] text-stone-700 leading-tight truncate">${escapeHtml(item.name)}</div>
+                                <div class="text-xs text-stone-500 mt-0.5 truncate">${escapeHtml(item.desc)}</div>
                             </div>
                         </div>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-300 ${st.arrow} ml-2 mr-1 transition-colors flex-shrink-0"></i>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-stone-300 ${st.arrow} ml-2 mr-1 transition-colors flex-shrink-0"></i>
                     </a>
                 `;
             }).join('');
@@ -502,42 +816,42 @@
                 const cs = extraColorStyles[link.color] || extraColorStyles.pink;
                 return `
                     <a href="${escapeHtml(link.url || '#')}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-white p-3.5 rounded-2xl border ${cs.border} shadow-sm transition group">
-                        <span class="flex items-center gap-3 text-[14px] font-medium text-theme-textDark">
+                        <span class="flex items-center gap-3 text-[14px] font-medium text-stone-700">
                             <i class="${cs.icon} transition"></i>
                             ${escapeHtml(link.title)}
                         </span>
-                        <i class="fa-solid fa-chevron-right text-xs text-gray-300"></i>
+                        <i class="fa-solid fa-chevron-right text-xs text-stone-300"></i>
                     </a>
                 `;
             }).join('');
 
             // 4. Scrollable Info Cards
             document.getElementById('view-infoHeading').textContent = siteData.infoHeading;
-            document.getElementById('view-infoNote').innerHTML = `<i class="fa-solid fa-circle-info text-pink-300 mr-1"></i> ${escapeHtml(siteData.infoNote)}`;
+            document.getElementById('view-infoNote').innerHTML = `<i class="fa-solid fa-circle-info text-pink-500 mr-1"></i> ${escapeHtml(siteData.infoNote)}`;
             const carouselEl = document.getElementById('view-infoCarousel');
             const dotsEl = document.getElementById('view-infoDots');
             const cards = siteData.infoCards || [];
 
             if (cards.length === 0) {
-                carouselEl.innerHTML = `<div class="w-full text-center text-xs text-theme-textMuted py-6">ยังไม่มีการ์ดข้อมูล</div>`;
+                carouselEl.innerHTML = `<div class="w-full text-center text-xs text-stone-500 py-6">ยังไม่มีการ์ดข้อมูล</div>`;
                 dotsEl.innerHTML = '';
             } else {
                 carouselEl.innerHTML = cards.map((card, idx) => `
-                    <article class="min-w-[88%] sm:min-w-[85%] snap-center bg-gradient-to-br from-white to-purple-50/40 border border-purple-100/70 rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+                    <article class="min-w-[88%] sm:min-w-[85%] snap-center bg-gradient-to-br from-white to-pink-50 border border-pink-300 rounded-2xl p-4 shadow-sm flex flex-col justify-between">
                         <div>
-                            ${card.tag ? `<span class="inline-block text-[11px] font-medium text-purple-700 bg-purple-50 border border-purple-100 px-2.5 py-0.5 rounded-full mb-2">${escapeHtml(card.tag)}</span>` : ''}
-                            <h3 class="font-semibold text-[15px] text-theme-textDark mb-1.5 leading-snug">${escapeHtml(card.title)}</h3>
-                            <p class="text-[13px] text-theme-textMuted leading-relaxed whitespace-pre-line">${escapeHtml(card.desc)}</p>
+                            ${card.tag ? `<span class="inline-block text-[11px] font-medium text-stone-700 bg-pink border border-pink-300 px-2.5 py-0.5 rounded-full mb-2">${escapeHtml(card.tag)}</span>` : ''}
+                            <h3 class="font-semibold text-[15px] text-stone-700 mb-1.5 leading-snug">${escapeHtml(card.title)}</h3>
+                            <p class="text-[13px] text-stone-500 leading-relaxed whitespace-pre-line">${escapeHtml(card.desc)}</p>
                         </div>
-                        <div class="mt-3 pt-2 border-t border-gray-100/80 flex items-center justify-between text-[11px] text-gray-400">
+                        <div class="mt-3 pt-2 border-t border-pink-200 flex items-center justify-between text-[11px] text-stone-400">
                             <span>การ์ดที่ ${idx + 1} / ${cards.length}</span>
-                            <span class="text-pink-300"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                            <span class="text-pink-400"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
                         </div>
                     </article>
                 `).join('');
 
                 dotsEl.innerHTML = cards.map((_, idx) => `
-                    <button onclick="scrollToInfoCard(${idx})" aria-label="ไปยังการ์ดที่ ${idx + 1}" class="info-dot h-1.5 rounded-full transition-all duration-300 ${idx === 0 ? 'w-5 bg-pink-400' : 'w-1.5 bg-purple-200'}"></button>
+                    <button onclick="scrollToInfoCard(${idx})" aria-label="ไปยังการ์ดที่ ${idx + 1}" class="info-dot h-1.5 rounded-full transition-all duration-300 ${idx === 0 ? 'w-5 bg-pink-500' : 'w-1.5 bg-pink-300'}"></button>
                 `).join('');
             }
 
@@ -550,6 +864,7 @@
             }
         }
 
+        // === การ์ดเลื่อนแนวนอน ===
         function scrollInfoCards(direction) {
             const el = document.getElementById('view-infoCarousel');
             if (!el) return;
@@ -573,48 +888,18 @@
 
             dots.forEach((dot, idx) => {
                 if (idx === activeIdx) {
-                    dot.classList.remove('w-1.5', 'bg-purple-200');
-                    dot.classList.add('w-5', 'bg-pink-400');
+                    dot.classList.remove('w-1.5', 'bg-pink-300');
+                    dot.classList.add('w-5', 'bg-pink-500');
                 } else {
-                    dot.classList.remove('w-5', 'bg-pink-400');
-                    dot.classList.add('w-1.5', 'bg-purple-200');
+                    dot.classList.remove('w-5', 'bg-pink-500');
+                    dot.classList.add('w-1.5', 'bg-pink-300');
                 }
             });
         }
 
+        // === คัดลอก ID & Toast ===
         function copyPrimaryId() {
             copyText(siteData.primary.sub, 'คัดลอก ID แล้วน้า ✨');
-        }
-
-        function openModal(modalId) {
-            const modal = document.getElementById(modalId);
-            if (!modal) return;
-            const content = modal.querySelector('.modal-box');
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            setTimeout(() => {
-                modal.classList.remove('opacity-0', 'pointer-events-none');
-                content.classList.remove('scale-95');
-                content.classList.add('scale-100');
-                document.body.classList.add('modal-open');
-            }, 10);
-        }
-
-        function closeModal(modalId) {
-            const modal = document.getElementById(modalId);
-            if (!modal) return;
-            const content = modal.querySelector('.modal-box');
-
-            modal.classList.add('opacity-0', 'pointer-events-none');
-            content.classList.remove('scale-100');
-            content.classList.add('scale-95');
-
-            setTimeout(() => {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-                document.body.classList.remove('modal-open');
-            }, 300);
         }
 
         function copyText(text, message) {
@@ -647,8 +932,101 @@
             }, 2200);
         }
 
+        // === เปิด-ปิด Modal ===
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            const content = modal.querySelector('.modal-box');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                content.classList.remove('scale-95');
+                content.classList.add('scale-100');
+                document.body.classList.add('modal-open');
+            }, 10);
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            const content = modal.querySelector('.modal-box');
+
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.classList.remove('modal-open');
+            }, 300);
+        }
+
+        // === เอฟเฟกต์กดหน้าจอ: FA Icon เข้าธีม Dusty Pink & Stone กระจายออกเสมอกัน ===
+        const CLICK_FX_ICONS = [
+            { icon: 'fa-solid fa-heart',               color: '#a99f9e' },
+            { icon: 'fa-solid fa-star',                color: '#bbb3b2' },
+            { icon: 'fa-solid fa-crown',               color: '#8e8a89' },
+            { icon: 'fa-solid fa-wand-magic-sparkles', color: '#b2a8a7' },
+            { icon: 'fa-solid fa-clover',              color: '#6f6967' },
+            { icon: 'fa-solid fa-heart',               color: '#bbb3b2' }
+        ];
+
+        function spawnClickEffect(x, y) {
+            // 1. คลื่นวงกลมเส้นประขยายออกตรงจุดที่แตะ
+            const ripple = document.createElement('div');
+            ripple.className = 'click-ripple';
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 680);
+
+            // 2. FA Icon 6 ชิ้น กระจายออกเป็นวงกลมเสมอกันทุกทิศทาง (มุมห่างเท่ากันทุก 60 องศา และระยะเท่ากัน)
+            const count = CLICK_FX_ICONS.length;
+            const radius = 46; // ระยะกระจายเท่ากันทุกชิ้น
+            const baseOffset = -Math.PI / 2; // เริ่มจากด้านบนเพื่อให้สมมาตรสวยงาม
+
+            for (let i = 0; i < count; i++) {
+                const chosen = CLICK_FX_ICONS[i];
+                const particle = document.createElement('i');
+                particle.className = `click-particle ${chosen.icon}`;
+                particle.style.color = chosen.color;
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+
+                const angle = baseOffset + (Math.PI * 2 * i) / count;
+                const tx = Math.cos(angle) * radius;
+                const ty = Math.sin(angle) * radius;
+                const rot = Math.round((angle * 180) / Math.PI) % 45;
+
+                particle.style.setProperty('--tx', `${tx.toFixed(1)}px`);
+                particle.style.setProperty('--ty', `${ty.toFixed(1)}px`);
+                particle.style.setProperty('--rot', `${rot}deg`);
+
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 800);
+            }
+        }
+
+        document.addEventListener('pointerdown', (e) => {
+            spawnClickEffect(e.clientX, e.clientY);
+        });
+
+        // ปิด Modal ด้วยปุ่ม Esc
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal('extraLinksModal');
+                closeModal('qrModal');
+                closeModal('hoursModal');
+            }
+        });
+
         window.addEventListener('DOMContentLoaded', () => {
             renderSite();
+            // อัปเดตสถานะเปิด-ปิดร้านอัตโนมัติทุก 1 นาที
+            setInterval(updateShopStatusUI, 60000);
         });
     </script>
 </body>
